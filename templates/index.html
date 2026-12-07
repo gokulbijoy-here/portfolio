@@ -1,0 +1,373 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- SECTION 1: HOME / HERO -->
+<section id="home" class="section hero-section">
+  <div class="container hero-grid">
+    <div class="reveal">
+      {% if profile and profile.availability_status %}
+      <span class="section-kicker">{{ profile.availability_status }}</span>
+      {% else %}
+      <span class="section-kicker">Software &amp; Applied AI Engineer</span>
+      {% endif %}
+
+      <h1 class="hero-name">
+        {% if profile %}{{ profile.full_name }}{% else %}Portfolio Not Configured{% endif %}
+      </h1>
+
+      <p class="hero-headline">
+        {% if profile %}{{ profile.professional_title }}{% else %}Add your SiteProfile in Django Admin to populate this section.{% endif %}
+      </p>
+
+      {% if profile and profile.short_bio %}
+      <p class="hero-bio">{{ profile.short_bio }}</p>
+      {% endif %}
+
+      <div class="hero-meta">
+        {% if profile and profile.location %}
+        <span class="badge">LOC: {{ profile.location }}</span>
+        {% endif %}
+        {% if profile and profile.email %}
+        <span class="badge">{{ profile.email }}</span>
+        {% endif %}
+      </div>
+
+      <div class="hero-actions">
+        {% if active_resume %}
+        <a href="{% url 'resume:download' %}" class="btn btn-accent">Download Resume</a>
+        {% endif %}
+        <a href="#contact" class="btn">Email / Contact</a>
+        {% if profile and profile.github_url %}
+        <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+        {% endif %}
+        {% if profile and profile.linkedin_url %}
+        <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hero-card reveal">
+      <div class="hero-photo-wrap">
+        {% if profile and profile.profile_image %}
+        <img src="{{ profile.profile_image.url }}" alt="{{ profile.full_name }} profile photo" loading="eager" />
+        {% else %}
+        <div class="hero-photo-fallback" aria-hidden="true">&lt;/&gt;</div>
+        {% endif %}
+      </div>
+      <div class="hero-card-caption">
+        <span>{% if profile %}{{ profile.full_name|upper }}{% else %}PROFILE{% endif %}</span>
+        <span>{% if profile and profile.location %}{{ profile.location|upper }}{% else %}DEV{% endif %}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: SKILLS -->
+<section id="skills" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-kicker">02 // Capabilities</span>
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+      <span class="mono-label">Managed via Django CMS</span>
+    </div>
+
+    {% if skills_by_category %}
+    <div class="skills-grid">
+      {% for category, skill_items in skills_by_category.items %}
+      <article class="skill-group-card reveal">
+        <h3 class="skill-group-title">{{ category }}</h3>
+        <div class="skill-list">
+          {% for skill in skill_items %}
+          <span class="skill-pill">
+            {% if skill.icon %}<span>{{ skill.icon }}</span>{% endif %}
+            <span>{{ skill.name }}</span>
+            {% if skill.proficiency %}<span class="skill-prof">{{ skill.proficiency }}</span>{% endif %}
+          </span>
+          {% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">No visible skills have been published yet. Add skills in Django Admin.</div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- SECTION 3: PROJECTS -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-kicker">03 // Selected Work</span>
+        <h2 class="section-title">Projects</h2>
+      </div>
+      <span class="mono-label">Click any card for full details</span>
+    </div>
+
+    {% if projects %}
+    <div class="projects-grid">
+      {% for project in projects %}
+      <article
+        class="project-card reveal"
+        data-slug="{{ project.slug }}"
+        data-title="{{ project.title }}"
+        data-status="{{ project.get_status_display }}"
+        data-description="{{ project.description }}"
+        data-techs="{% for t in project.technologies.all %}{{ t.name }}{% if not forloop.last %}|{% endif %}{% endfor %}"
+        data-github="{{ project.github_url }}"
+        data-live="{{ project.live_url }}"
+      >
+        <div class="project-thumb" data-open-project role="button" tabindex="0" aria-label="View details for {{ project.title }}">
+          {% if project.thumbnail %}
+          <img src="{{ project.thumbnail.url }}" alt="{{ project.title }} thumbnail" loading="lazy" />
+          {% else %}
+          <div class="project-thumb-placeholder">{{ project.title|upper }}</div>
+          {% endif %}
+        </div>
+
+        <div class="project-body">
+          <div class="project-title-row">
+            <h3 class="project-title" data-open-project>{{ project.title }}</h3>
+            {% if project.is_featured %}
+            <span class="badge badge-accent">FEATURED</span>
+            {% endif %}
+          </div>
+
+          <p class="project-desc">{{ project.short_description }}</p>
+
+          {% if project.technologies.all %}
+          <div class="project-techs">
+            {% for tech in project.technologies.all %}
+            <span class="badge">{{ tech.name }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="project-links">
+            <button type="button" class="btn btn-sm" data-open-project>Details</button>
+            {% if project.live_url %}
+            <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" data-track-project="{{ project.slug }}">Live Demo</a>
+            {% endif %}
+            {% if project.github_url %}
+            <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-track-project="{{ project.slug }}">GitHub</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">No published projects yet.</div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- SECTION 4: CERTIFICATIONS -->
+<section id="certifications" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-kicker">04 // Credentials</span>
+        <h2 class="section-title">Certifications</h2>
+      </div>
+    </div>
+
+    {% if certifications %}
+    <div class="certs-grid">
+      {% for cert in certifications %}
+      <article class="cert-card reveal">
+        <div class="cert-issuer">{{ cert.issuer }}</div>
+        <h3 class="cert-title">{{ cert.name }}</h3>
+        {% if cert.issue_date %}
+        <div class="mono-label">
+          Issued: {{ cert.issue_date|date:"M Y" }}
+          {% if cert.expiry_date %} &middot; Expires: {{ cert.expiry_date|date:"M Y" }}{% endif %}
+        </div>
+        {% endif %}
+        {% if cert.credential_id %}
+        <div class="mono-label">ID: {{ cert.credential_id }}</div>
+        {% endif %}
+        {% if cert.description %}
+        <p class="project-desc">{{ cert.description }}</p>
+        {% endif %}
+        <div class="project-links">
+          {% if cert.credential_url %}
+          <a href="{{ cert.credential_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Verify Credential</a>
+          {% endif %}
+          {% if cert.certificate_file %}
+          <a href="{{ cert.certificate_file.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">View Certificate</a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">Certifications are currently being updated in Django Admin.</div>
+    {% endif %}
+  </div>
+</section>
+
+{% if experiences %}
+<!-- OPTIONAL EXPERIENCE SECTION (Rendered only when published records exist) -->
+<section id="experience" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-kicker">Experience</span>
+        <h2 class="section-title">Work &amp; Internships</h2>
+      </div>
+    </div>
+    <div class="certs-grid">
+      {% for exp in experiences %}
+      <article class="cert-card reveal">
+        <div class="cert-issuer">{{ exp.company }}{% if exp.employment_type %} &middot; {{ exp.employment_type }}{% endif %}</div>
+        <h3 class="cert-title">{{ exp.role }}</h3>
+        <div class="mono-label">
+          {{ exp.start_date|date:"M Y" }} — {% if exp.is_current %}Present{% elif exp.end_date %}{{ exp.end_date|date:"M Y" }}{% endif %}
+        </div>
+        {% if exp.description %}<p class="project-desc">{{ exp.description }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- SECTION 5: RESUME -->
+<section id="resume" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-kicker">05 // Curriculum Vitae</span>
+        <h2 class="section-title">Resume</h2>
+      </div>
+    </div>
+
+    {% if active_resume %}
+    <div class="resume-banner reveal">
+      <div>
+        <h3>{{ active_resume.title }}</h3>
+        {% if active_resume.description %}
+        <p>{{ active_resume.description }}</p>
+        {% else %}
+        <p>Download the latest PDF copy of my resume, hosted securely in Supabase Storage.</p>
+        {% endif %}
+        <div class="mono-label" style="margin-top: 0.75rem;">
+          Last updated: {{ active_resume.uploaded_at|date:"F j, Y" }}
+        </div>
+      </div>
+      <a href="{% url 'resume:download' %}" class="btn" style="background: #111111; color: #FFE500; border-color: #111111;">
+        Download Resume (PDF)
+      </a>
+    </div>
+    {% else %}
+    <div class="empty-state">No active resume has been uploaded yet. Upload one in Django Admin.</div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- SECTION 6: CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <span class="section-kicker">06 // Get In Touch</span>
+        <h2 class="section-title">Contact</h2>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info-card reveal">
+        <h3 style="margin-top: 0;">Direct Channels</h3>
+        <p class="project-desc">
+          Interested in collaborating, hiring, or discussing software engineering and applied AI? Send a message using the form or reach out directly.
+        </p>
+        {% if profile and profile.email %}
+        <p class="mono-label" style="margin-top: 1.25rem;">
+          Email: <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+        </p>
+        {% endif %}
+        {% if profile and profile.location %}
+        <p class="mono-label">Location: {{ profile.location }}</p>
+        {% endif %}
+        <div class="hero-actions" style="margin-top: 1.5rem;">
+          {% if profile and profile.github_url %}
+          <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>
+          {% endif %}
+          {% if profile and profile.linkedin_url %}
+          <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">LinkedIn</a>
+          {% endif %}
+          {% if profile and profile.other_social_links %}
+            {% for social in profile.other_social_links %}
+              {% if social.url and social.label %}
+              <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">{{ social.label }}</a>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="contact-form-card reveal">
+        <form id="contact-form" action="{% url 'contact:submit' %}" method="post" novalidate>
+          {% csrf_token %}
+          <!-- Honeypot field for spam protection -->
+          <div class="sr-only" aria-hidden="true">
+            <label for="id_website">Website</label>
+            <input type="text" name="website" id="id_website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="id_name">Name</label>
+            <input class="form-control" type="text" id="id_name" name="name" required maxlength="120" placeholder="Your name" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="id_email">Email</label>
+            <input class="form-control" type="email" id="id_email" name="email" required placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="id_subject">Subject</label>
+            <input class="form-control" type="text" id="id_subject" name="subject" required maxlength="200" placeholder="Role, project, or inquiry" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="id_message">Message</label>
+            <textarea class="form-control" id="id_message" name="message" required placeholder="Write your message here..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-accent">Send Message</button>
+
+          {% if messages %}
+            {% for message in messages %}
+            <div class="form-status {% if message.tags == 'success' %}is-success{% else %}is-error{% endif %}">
+              {{ message }}
+            </div>
+            {% endfor %}
+          {% endif %}
+          <div id="contact-status" class="form-status" hidden></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT DETAIL MODAL -->
+<div id="project-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <span id="modal-project-status" class="badge badge-accent"></span>
+        <h3 id="modal-project-title" style="margin: 0.5rem 0 0; font-size: 1.6rem;"></h3>
+      </div>
+      <button type="button" id="modal-close-btn" class="btn btn-sm" aria-label="Close modal">CLOSE</button>
+    </div>
+    <p id="modal-project-desc" style="white-space: pre-line;"></p>
+    <div id="modal-project-techs" class="project-techs" style="margin: 1rem 0;"></div>
+    <div id="modal-project-links" class="project-links"></div>
+  </div>
+</div>
+{% endblock %}

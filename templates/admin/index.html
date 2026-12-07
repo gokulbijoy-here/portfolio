@@ -1,0 +1,87 @@
+{% extends "admin/index.html" %}
+{% load i18n %}
+
+{% block content %}
+{% if dashboard_stats %}
+<div style="margin-bottom: 24px; padding: 16px; border: 2px solid #111; background: #fffdf5; box-shadow: 4px 4px 0 #111;">
+  <h2 style="margin: 0 0 12px 0; font-size: 16px; text-transform: uppercase; letter-spacing: 0.05em;">
+    Portfolio CMS Overview
+  </h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px;">
+    <div style="padding: 12px; border: 2px solid #111; background: #FFE500; color: #111;">
+      <div style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Projects</div>
+      <div style="font-size: 24px; font-weight: 800;">{{ dashboard_stats.published_projects }} / {{ dashboard_stats.total_projects }}</div>
+      <div style="font-size: 11px;">Published / Total</div>
+    </div>
+    <div style="padding: 12px; border: 2px solid #111; background: #fff; color: #111;">
+      <div style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Skills</div>
+      <div style="font-size: 24px; font-weight: 800;">{{ dashboard_stats.visible_skills }} / {{ dashboard_stats.total_skills }}</div>
+      <div style="font-size: 11px;">Visible / Total</div>
+    </div>
+    <div style="padding: 12px; border: 2px solid #111; background: #fff; color: #111;">
+      <div style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Certifications</div>
+      <div style="font-size: 24px; font-weight: 800;">{{ dashboard_stats.published_certifications }} / {{ dashboard_stats.total_certifications }}</div>
+      <div style="font-size: 11px;">Published / Total</div>
+    </div>
+    <div style="padding: 12px; border: 2px solid #111; background: #fff; color: #111;">
+      <div style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Messages</div>
+      <div style="font-size: 24px; font-weight: 800;">{{ dashboard_stats.unread_messages }} unread</div>
+      <div style="font-size: 11px;">{{ dashboard_stats.total_messages }} total</div>
+    </div>
+    <div style="padding: 12px; border: 2px solid #111; background: #fff; color: #111;">
+      <div style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Active Resume</div>
+      {% if dashboard_stats.active_resume %}
+      <div style="font-size: 14px; font-weight: 700; margin-top: 4px;">{{ dashboard_stats.active_resume.title }}</div>
+      <div style="font-size: 11px;">Updated {{ dashboard_stats.active_resume.uploaded_at|date:"M d, Y" }}</div>
+      {% else %}
+      <div style="font-size: 14px; font-weight: 700; color: #b91c1c; margin-top: 4px;">None Active</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px;">
+    <div style="padding: 8px 12px; border: 1px solid #111; background: #f5f1e8;">
+      <strong>{{ dashboard_stats.page_views }}</strong> Page Views
+    </div>
+    <div style="padding: 8px 12px; border: 1px solid #111; background: #f5f1e8;">
+      <strong>{{ dashboard_stats.project_clicks }}</strong> Project Clicks
+    </div>
+    <div style="padding: 8px 12px; border: 1px solid #111; background: #f5f1e8;">
+      <strong>{{ dashboard_stats.resume_downloads }}</strong> Resume Downloads
+    </div>
+    <div style="padding: 8px 12px; border: 1px solid #111; background: #f5f1e8;">
+      <strong>{{ dashboard_stats.contact_submissions }}</strong> Contact Submits
+    </div>
+  </div>
+
+  {% if dashboard_stats.recent_messages %}
+  <div>
+    <h3 style="margin: 0 0 8px 0; font-size: 13px; text-transform: uppercase;">Recent Contact Submissions</h3>
+    <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+      <thead>
+        <tr style="background: #111; color: #fff; text-align: left;">
+          <th style="padding: 6px 8px;">Sender</th>
+          <th style="padding: 6px 8px;">Subject</th>
+          <th style="padding: 6px 8px;">Status</th>
+          <th style="padding: 6px 8px;">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for msg in dashboard_stats.recent_messages %}
+        <tr style="border-bottom: 1px solid #ddd;">
+          <td style="padding: 6px 8px;">{{ msg.name }} ({{ msg.email }})</td>
+          <td style="padding: 6px 8px;">
+            <a href="{% url 'admin:contact_contactmessage_change' msg.pk %}">{{ msg.subject }}</a>
+          </td>
+          <td style="padding: 6px 8px;">{% if msg.is_read %}Read{% else %}<strong>Unread</strong>{% endif %}</td>
+          <td style="padding: 6px 8px;">{{ msg.created_at|date:"M d, Y H:i" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

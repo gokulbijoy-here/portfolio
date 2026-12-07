@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{% if profile %}{{ profile.full_name }} — {{ profile.professional_title }}{% else %}Developer Portfolio{% endif %}{% endblock %}</title>
+  <meta name="description" content="{% if profile %}{{ profile.meta_description|default:profile.short_bio|truncatechars:160 }}{% else %}Personal developer portfolio and project showcase.{% endif %}" />
+  <link rel="canonical" href="{{ SITE_URL }}{{ request.path }}" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{% if profile %}{{ profile.full_name }} — {{ profile.professional_title }}{% else %}Developer Portfolio{% endif %}" />
+  <meta property="og:description" content="{% if profile %}{{ profile.meta_description|default:profile.short_bio|truncatechars:160 }}{% else %}Personal developer portfolio and project showcase.{% endif %}" />
+  <meta property="og:url" content="{{ SITE_URL }}{{ request.path }}" />
+  {% if profile and profile.profile_image %}
+  <meta property="og:image" content="{{ profile.profile_image.url }}" />
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{% if profile %}{{ profile.full_name }}{% else %}Developer Portfolio{% endif %}" />
+  <meta name="twitter:description" content="{% if profile %}{{ profile.meta_description|default:profile.short_bio|truncatechars:160 }}{% else %}Personal developer portfolio.{% endif %}" />
+
+  <!-- Neo-Brutalist SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFE500' stroke='%23111111' stroke-width='6'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%23111111'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E" />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/portfolio.css' %}" />
+
+  {% if schema_json %}
+  <script type="application/ld+json">{{ schema_json|safe }}</script>
+  {% endif %}
+</head>
+<body>
+  {% include "includes/navbar.html" %}
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "includes/footer.html" %}
+  <script src="{% static 'js/portfolio.js' %}" defer></script>
+</body>
+</html>

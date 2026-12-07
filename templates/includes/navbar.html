@@ -1,0 +1,42 @@
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="#home" class="brand-mark">
+      {% if profile %}{{ profile.full_name|upper }}{% else %}PORTFOLIO{% endif %}
+    </a>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a class="nav-link is-active" data-section="home" href="#home">Home</a></li>
+        <li><a class="nav-link" data-section="skills" href="#skills">Skills</a></li>
+        <li><a class="nav-link" data-section="projects" href="#projects">Projects</a></li>
+        <li><a class="nav-link" data-section="certifications" href="#certifications">Certifications</a></li>
+        <li><a class="nav-link" data-section="resume" href="#resume">Resume</a></li>
+        <li><a class="nav-link" data-section="contact" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">DARK</button>
+      {% if active_resume %}
+      <a href="{% url 'resume:download' %}" class="btn btn-accent btn-sm nav-resume-btn">Resume</a>
+      {% endif %}
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">
+        MENU
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-drawer" class="mobile-drawer">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+      {% if active_resume %}
+      <li><a href="{% url 'resume:download' %}">Download Resume</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</header>
