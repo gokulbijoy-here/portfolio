@@ -70,7 +70,7 @@
         <span class="section-kicker">02 // Capabilities</span>
         <h2 class="section-title">Technical Skills</h2>
       </div>
-      <span class="mono-label">Managed via Django CMS</span>
+      <span class="mono-label"></span>
     </div>
 
     {% if skills_by_category %}
@@ -104,7 +104,7 @@
         <span class="section-kicker">03 // Selected Work</span>
         <h2 class="section-title">Projects</h2>
       </div>
-      <span class="mono-label">Click any card for full details</span>
+      <span class="mono-label"></span>
     </div>
 
     {% if projects %}
@@ -253,7 +253,7 @@
         {% if active_resume.description %}
         <p>{{ active_resume.description }}</p>
         {% else %}
-        <p>Download the latest PDF copy of my resume, hosted securely in Supabase Storage.</p>
+        <p>Download the latest PDF copy of my resume</p>
         {% endif %}
         <div class="mono-label" style="margin-top: 0.75rem;">
           Last updated: {{ active_resume.uploaded_at|date:"F j, Y" }}
