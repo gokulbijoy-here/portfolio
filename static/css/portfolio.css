@@ -1,12 +1,12 @@
 /* Neo-Brutalist Developer Portfolio Stylesheet */
 :root {
-  --bg: #F5F1E8;
-  --surface: #FFFFFF;
-  --text: #111111;
-  --muted: #444444;
-  --accent: #FFE500;
-  --accent-text: #111111;
-  --border: #111111;
+  --bg: #FFFFFF;
+  --surface: #F5FEFF;
+  --text: #000000;
+  --muted: #3A4246;
+  --accent: #00E5FF;
+  --accent-text: #000000;
+  --border: #000000;
   --shadow: 5px 5px 0 var(--border);
   --shadow-lg: 8px 8px 0 var(--border);
   --border-w: 2.5px;
@@ -15,13 +15,13 @@
 }
 
 html[data-theme="dark"] {
-  --bg: #111111;
-  --surface: #202020;
-  --text: #F5F1E8;
-  --muted: #C8C4BA;
-  --accent: #FFE500;
-  --accent-text: #111111;
-  --border: #F5F1E8;
+  --bg: #000000;
+  --surface: #12171A;
+  --text: #FFFFFF;
+  --muted: #B8C4C8;
+  --accent: #00E5FF;
+  --accent-text: #000000;
+  --border: #FFFFFF;
   --shadow: 5px 5px 0 var(--border);
   --shadow-lg: 8px 8px 0 var(--border);
 }
