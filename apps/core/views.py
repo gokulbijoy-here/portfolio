@@ -46,7 +46,14 @@ def home(request):
             if has_applypilot:
                 projects.pop(index)
             else:
-                projects[index] = {"title": "ApplyPilot", "slug": "applypilot", "preview_only": True}
+                projects[index] = {
+                    "title": "ApplyPilot",
+                    "slug": "applypilot",
+                    "short_description": "Track job applications and interview progress in one place.",
+                    "description": "ApplyPilot is an AI job application agent that helps you keep track of applications and interviews.",
+                    "live_url": "https://applypilot.d2m66dnnqrws1c.amplifyapp.com/",
+                    "get_status_display": "Live",
+                }
             break
 
     certifications = Certification.objects.filter(is_published=True).order_by(
