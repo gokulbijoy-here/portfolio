@@ -18,8 +18,11 @@ from .models import Experience, SiteProfile
 
 
 def home(request):
-    """Render the single-page Neo-Brutalist portfolio from database records."""
+    """Render the single-page bento portfolio from database records."""
     profile = SiteProfile.objects.first()
+
+    if profile and not profile.linkedin_url:
+        profile.linkedin_url = "https://www.linkedin.com/in/gokul-v-b-84b2b5286/"
 
     # Group visible skills by category in declared choice order, omitting empty categories
     visible_skills = Skill.objects.filter(is_visible=True).order_by("category", "display_order", "name")
@@ -34,6 +37,17 @@ def home(request):
         .prefetch_related("technologies")
         .order_by("-is_featured", "display_order", "-created_at")
     )
+
+    # Retire the legacy card without deleting the original admin record.
+    projects = list(projects)
+    has_applypilot = any(p.title.casefold() == "applypilot" or p.slug == "applypilot" for p in projects)
+    for index, project in enumerate(projects):
+        if project.slug == "recruiter-agent":
+            if has_applypilot:
+                projects.pop(index)
+            else:
+                projects[index] = {"title": "ApplyPilot", "slug": "applypilot", "preview_only": True}
+            break
 
     certifications = Certification.objects.filter(is_published=True).order_by(
         "display_order", "-issue_date", "-created_at"

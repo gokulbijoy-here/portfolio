@@ -4,7 +4,7 @@
 <!-- SECTION 1: HOME / HERO -->
 <section id="home" class="section hero-section">
   <div class="container hero-grid">
-    <div class="reveal">
+    <div class="intro reveal">
       {% if profile and profile.availability_status %}
       <span class="section-kicker">{{ profile.availability_status }}</span>
       {% else %}
@@ -12,8 +12,7 @@
       {% endif %}
 
       <h1 class="hero-name">
-        {% if profile %}{{ profile.full_name }}{% else %}Portfolio Not Configured{% endif %}
-      </h1>
+        {% if profile %}{{ profile.full_name }}{% else %}Portfolio Not Configured{% endif %}</h1>
 
       <p class="hero-headline">
         {% if profile %}{{ profile.professional_title }}{% else %}Add your SiteProfile in Django Admin to populate this section.{% endif %}
@@ -23,25 +22,14 @@
       <p class="hero-bio">{{ profile.short_bio }}</p>
       {% endif %}
 
-      <div class="hero-meta">
-        {% if profile and profile.location %}
-        <span class="badge">LOC: {{ profile.location }}</span>
-        {% endif %}
-        {% if profile and profile.email %}
-        <span class="badge">{{ profile.email }}</span>
-        {% endif %}
-      </div>
-
       <div class="hero-actions">
-        {% if active_resume %}
-        <a href="{% url 'resume:download' %}" class="btn btn-accent">Download Resume</a>
-        {% endif %}
-        <a href="#contact" class="btn">Email / Contact</a>
+        <a href="#projects" class="btn btn-accent">View projects ↓</a>
+        <a href="#contact" class="btn">Contact</a>
         {% if profile and profile.github_url %}
-        <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+        <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
         {% endif %}
         {% if profile and profile.linkedin_url %}
-        <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+        <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn ↗</a>
         {% endif %}
       </div>
     </div>
@@ -54,11 +42,11 @@
         <div class="hero-photo-fallback" aria-hidden="true">&lt;/&gt;</div>
         {% endif %}
       </div>
-      <div class="hero-card-caption">
-        <span>{% if profile %}{{ profile.full_name|upper }}{% else %}PROFILE{% endif %}</span>
-        <span>{% if profile and profile.location %}{{ profile.location|upper }}{% else %}DEV{% endif %}</span>
       </div>
-    </div>
+    {% if profile.location %}<div class="location">
+      <div><small>Based in</small><strong>{{ profile.location }}</strong></div>
+      <time id="local-time"></time>
+    </div>{% endif %}
   </div>
 </section>
 
@@ -67,7 +55,7 @@
   <div class="container">
     <div class="section-header reveal">
       <div>
-        <span class="section-kicker">02 // Capabilities</span>
+        <span class="section-kicker">01 / Capabilities</span>
         <h2 class="section-title">Technical Skills</h2>
       </div>
       <span class="mono-label"></span>
@@ -101,7 +89,7 @@
   <div class="container">
     <div class="section-header reveal">
       <div>
-        <span class="section-kicker">03 // Selected Work</span>
+        <span class="section-kicker">02 / Selected Work</span>
         <h2 class="section-title">Projects</h2>
       </div>
       <span class="mono-label"></span>
@@ -110,6 +98,14 @@
     {% if projects %}
     <div class="projects-grid">
       {% for project in projects %}
+      {% if project.preview_only %}
+      <article class="project-card">
+        <div class="project-thumb" aria-hidden="true">
+          <div class="project-thumb-placeholder">AP</div>
+        </div>
+        <div class="project-body"><h3 class="project-title">{{ project.title }}</h3></div>
+      </article>
+      {% else %}
       <article
         class="project-card reveal"
         data-slug="{{ project.slug }}"
@@ -152,11 +148,12 @@
             <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" data-track-project="{{ project.slug }}">Live Demo</a>
             {% endif %}
             {% if project.github_url %}
-            <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-track-project="{{ project.slug }}">GitHub</a>
+            <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-track-project="{{ project.slug }}">GitHub ↗</a>
             {% endif %}
           </div>
         </div>
       </article>
+      {% endif %}
       {% endfor %}
     </div>
     {% else %}
@@ -170,7 +167,7 @@
   <div class="container">
     <div class="section-header reveal">
       <div>
-        <span class="section-kicker">04 // Credentials</span>
+        <span class="section-kicker">03 / Credentials</span>
         <h2 class="section-title">Certifications</h2>
       </div>
     </div>
@@ -241,7 +238,7 @@
   <div class="container">
     <div class="section-header reveal">
       <div>
-        <span class="section-kicker">05 // Curriculum Vitae</span>
+        <span class="section-kicker">04 / Curriculum Vitae</span>
         <h2 class="section-title">Resume</h2>
       </div>
     </div>
@@ -259,7 +256,7 @@
           Last updated: {{ active_resume.uploaded_at|date:"F j, Y" }}
         </div>
       </div>
-      <a href="{% url 'resume:download' %}" class="btn" style="background: #000000; color: #00E5FF; border-color: #000000;">
+      <a href="{% url 'resume:download' %}" class="btn">
         Download Resume (PDF)
       </a>
     </div>
@@ -274,7 +271,7 @@
   <div class="container">
     <div class="section-header reveal">
       <div>
-        <span class="section-kicker">06 // Get In Touch</span>
+        <span class="section-kicker">05 / Get In Touch</span>
         <h2 class="section-title">Contact</h2>
       </div>
     </div>
@@ -295,10 +292,10 @@
         {% endif %}
         <div class="hero-actions" style="margin-top: 1.5rem;">
           {% if profile and profile.github_url %}
-          <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>
+          <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub ↗</a>
           {% endif %}
           {% if profile and profile.linkedin_url %}
-          <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">LinkedIn</a>
+          <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">LinkedIn ↗</a>
           {% endif %}
           {% if profile and profile.other_social_links %}
             {% for social in profile.other_social_links %}

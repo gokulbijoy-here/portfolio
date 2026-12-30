@@ -1,4 +1,4 @@
-/* Neo-Brutalist Portfolio Interactivity: Theme, Nav, Reveal, Modal, Contact, Analytics */
+/* Bento Portfolio Interactivity: Theme, Nav, Reveal, Modal, Contact, Analytics */
 (function () {
   "use strict";
 
@@ -250,3 +250,15 @@
     });
   }
 })();
+
+const localTime = document.querySelector('#local-time');
+if (localTime && localTime.closest('.location').textContent.includes('India')) {
+  const clock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit'
+  });
+  function tick() {
+    localTime.textContent = clock.format(new Date()) + ' IST';
+  }
+  tick();
+  setInterval(tick, 10000);
+}
