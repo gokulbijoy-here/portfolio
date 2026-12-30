@@ -12,6 +12,10 @@ fi
 
 .build_venv/bin/python manage.py collectstatic --noinput --clear
 
+if [ "${VERCEL_ENV:-}" = "production" ]; then
+  .build_venv/bin/python manage.py migrate projects 0002_applypilot --noinput
+fi
+
 mkdir -p staticfiles_build/static
 cp -r staticfiles/. staticfiles_build/static/
 rm -rf .build_venv

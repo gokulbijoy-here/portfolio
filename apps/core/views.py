@@ -38,24 +38,6 @@ def home(request):
         .order_by("-is_featured", "display_order", "-created_at")
     )
 
-    # Retire the legacy card without deleting the original admin record.
-    projects = list(projects)
-    has_applypilot = any(p.title.casefold() == "applypilot" or p.slug == "applypilot" for p in projects)
-    for index, project in enumerate(projects):
-        if project.slug == "recruiter-agent":
-            if has_applypilot:
-                projects.pop(index)
-            else:
-                projects[index] = {
-                    "title": "ApplyPilot",
-                    "slug": "applypilot",
-                    "short_description": "Track job applications and interview progress in one place.",
-                    "description": "ApplyPilot is an AI job application agent that helps you keep track of applications and interviews.",
-                    "live_url": "https://applypilot.d2m66dnnqrws1c.amplifyapp.com/",
-                    "get_status_display": "Live",
-                }
-            break
-
     certifications = Certification.objects.filter(is_published=True).order_by(
         "display_order", "-issue_date", "-created_at"
     )
